@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Progress Test: Elementary English</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0f5 0%, #d9e2ec 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .test-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffffef;
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .test-header {
+            background: #2c4c6e;
+            padding: 2rem 2rem 1.8rem;
+            color: white;
+            text-align: center;
+            border-bottom: 6px solid #ffb347;
+        }
+
+        .test-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: -0.5px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .test-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .topic-badge {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem;
+            margin-top: 1.2rem;
+        }
+
+        .topic-badge span {
+            background: #ffb347;
+            color: #1e2f3c;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .test-content {
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        .part {
+            background: #fefefe;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.2rem 1.5rem 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2edf2;
+            transition: all 0.2s;
+        }
+
+        .part-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            border-left: 7px solid #ffb347;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            color: #1e4663;
+        }
+
+        .question-block {
+            margin: 1rem 0 0.8rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e0eef5;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .q-num {
+            background: #eef3f7;
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            line-height: 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            color: #2c4c6e;
+        }
+
+        label.option {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 1.2rem;
+            margin-top: 0.3rem;
+            gap: 0.3rem;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        input, select {
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"] {
+            border: 1px solid #cbdde6;
+            border-radius: 1rem;
+            padding: 0.4rem 1rem;
+            width: auto;
+            min-width: 200px;
+            background: white;
+            transition: 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ffb347;
+            box-shadow: 0 0 0 2px #ffb34755;
+        }
+
+        .inline-input {
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        .radio-group, .select-group {
+            margin-top: 0.3rem;
+        }
+
+        hr {
+            margin: 0.8rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #cfe2ec, transparent);
+        }
+
+        .translation-item {
+            background: #f9fbfd;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .bonus-area {
+            background: #fff6ea;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #ffe0b5;
+        }
+
+        button {
+            background: #2c4c6e;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+            width: 100%;
+            max-width: 280px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #ff9f2e;
+            color: #1e2f3c;
+            transform: scale(0.98);
+        }
+
+        .result-area {
+            margin-top: 1.8rem;
+            background: #eaf4e8;
+            padding: 1rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+            border-left: 8px solid #4caf50;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 1rem;
+            color: #6f8ea0;
+            background: #f3f8fc;
+            border-top: 1px solid #d9e2ec;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 1rem;
+            }
+            .test-content {
+                padding: 1rem;
+            }
+            .part {
+                padding: 1rem;
+            }
+            label.option {
+                display: block;
+                margin-bottom: 0.4rem;
+            }
+            input[type="text"] {
+                width: 100%;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <div class="test-header">
+        <h1>📘 Progress Test <span style="font-weight:400">(Elementary)</span></h1>
+        <p>Check your knowledge: café language, connectors, sequencers, daily routines & more</p>
+        <div class="topic-badge">
+            <span>☕ Café talk</span> <span>🔗 and/but/or/because</span> <span>⏳ before/after/then</span>
+            <span>❓ Wh-questions</span> <span>⏰ Daily routines</span> <span>📅 in/on/at</span> <span>🇷🇺 Translation</span>
+        </div>
+    </div>
+
+    <div class="test-content" id="testContent">
+        <!-- PART 1 -->
+        <div class="part">
+            <div class="part-title">📌 Part 1. Complete the café dialogues.</div>
+            <div id="q1" class="question-block"><div class="question-text"><span class="q-num">1</span> Small, ______ or large?</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q1" value="regular"> a) regular</label><label class="option"><input type="radio" name="q1" value="takeaway"> b) takeaway</label><label class="option"><input type="radio" name="q1" value="together"> c) together</label></div></div>
+            <div id="q2" class="question-block"><div class="question-text"><span class="q-num">2</span> To have here or ______?</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q2" value="anything"> a) anything</label><label class="option"><input type="radio" name="q2" value="takeaway"> b) takeaway</label><label class="option"><input type="radio" name="q2" value="before"> c) before</label></div></div>
+            <div id="q3" class="question-block"><div class="question-text"><span class="q-num">3</span> Would you like ______ else?</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q3" value="regular"> a) regular</label><label class="option"><input type="radio" name="q3" value="anything"> b) anything</label><label class="option"><input type="radio" name="q3" value="separate"> c) separate</label></div></div>
+            <div id="q4" class="question-block"><div class="question-text"><span class="q-num">4</span> Together or ______?</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q4" value="separate"> a) separate</label><label class="option"><input type="radio" name="q4" value="large"> b) large</label><label class="option"><input type="radio" name="q4" value="after"> c) after</label></div></div>
+            <div id="q5" class="question-block"><div class="question-text"><span class="q-num">5</span> That’s £6.50, ______.</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q5" value="please"> a) please</label><label class="option"><input type="radio" name="q5" value="because"> b) because</label><label class="option"><input type="radio" name="q5" value="then"> c) then</label></div></div>
+            <div id="q6" class="question-block"><div class="question-text"><span class="q-num">6</span> A: Can I help you? B: ______</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q6" value="A cappuccino, please."> a) A cappuccino, please.</label><label class="option"><input type="radio" name="q6" value="At seven o’clock."> b) At seven o’clock.</label><label class="option"><input type="radio" name="q6" value="Because I’m hungry."> c) Because I’m hungry.</label></div></div>
+            <div id="q7" class="question-block"><div class="question-text"><span class="q-num">7</span> A: To have here or takeaway? B: ______</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q7" value="Together."> a) Together.</label><label class="option"><input type="radio" name="q7" value="To have here."> b) To have here.</label><label class="option"><input type="radio" name="q7" value="Before lunch."> c) Before lunch.</label></div></div>
+            <div id="q8" class="question-block"><div class="question-text"><span class="q-num">8</span> A: Anything else? B: ______</div>
+                <div class="radio-group"><label class="option"><input type="radio" name="q8" value="No, thanks."> a) No, thanks.</label><label class="option"><input type="radio" name="q8" value="At Monday."> b) At Monday.</label><label class="option"><input type="radio" name="q8" value="I get up at 7."> c) I get up at 7.</label></div></div>
+        </div>
+
+        <!-- PART 2 connectors -->
+        <div class="part"><div class="part-title">🔗 Part 2. Complete with connectors (and / or / but / because)</div>
+            <div id="q9" class="question-block"><span class="q-num">9</span> I have tea ______ toast for breakfast. <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans9"></div>
+            <div id="q10" class="question-block"><span class="q-num">10</span> I like coffee ______ I don’t like tea. <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans10"></div>
+            <div id="q11" class="question-block"><span class="q-num">11</span> I like Sundays ______ I don’t work. <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans11"></div>
+            <div id="q12" class="question-block"><span class="q-num">12</span> I don’t like football ______ basketball. <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans12"></div>
+            <div id="q13" class="question-block"><span class="q-num">13</span> In the evening I watch TV ______ read books. <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans13"></div>
+            <div id="q14" class="question-block"><span class="q-num">14</span> Do you want water ______ juice? <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans14"></div>
+            <div id="q15" class="question-block"><span class="q-num">15</span> She gets up early ______ she starts work at 8. <input type="text" placeholder="answer" class="inline-input" style="width:100px" id="ans15"></div>
+        </div>
+
+        <!-- PART 3 sequencers -->
+        <div class="part"><div class="part-title">⏳ Part 3. Complete with sequencers (before / after / then)</div>
+            <div id="q16" class="question-block"><span class="q-num">16</span> I get up at 7. ______ I have breakfast. <input type="text" placeholder="answer" id="ans16" style="width:100px"></div>
+            <div id="q17" class="question-block"><span class="q-num">17</span> ______ lunch, I go back to work. <input type="text" placeholder="answer" id="ans17" style="width:100px"></div>
+            <div id="q18" class="question-block"><span class="q-num">18</span> I brush my teeth ______ I go to bed. <input type="text" placeholder="answer" id="ans18" style="width:100px"></div>
+            <div id="q19" class="question-block"><span class="q-num">19</span> I have a shower. ______ I get dressed. <input type="text" placeholder="answer" id="ans19" style="width:100px"></div>
+            <div id="q20" class="question-block"><span class="q-num">20</span> ______ breakfast, I check my emails. <input type="text" placeholder="answer" id="ans20" style="width:100px"></div>
+        </div>
+
+        <!-- PART 4 wh-questions choose -->
+        <div class="part"><div class="part-title">❓ Part 4. Present Simple Wh-questions (choose correct option)</div>
+            <div id="q21"><span class="q-num">21</span> ______ do you get up? <div class="radio-group"><label><input type="radio" name="q21" value="What"> a) What</label> <label><input type="radio" name="q21" value="When"> b) When</label> <label><input type="radio" name="q21" value="Where"> c) Where</label></div></div>
+            <div id="q22"><span class="q-num">22</span> ______ do you live? <div><label><input type="radio" name="q22" value="Where"> a) Where</label> <label><input type="radio" name="q22" value="What time"> b) What time</label> <label><input type="radio" name="q22" value="Why"> c) Why</label></div></div>
+            <div id="q23"><span class="q-num">23</span> ______ do you go to work? <div><label><input type="radio" name="q23" value="Who"> a) Who</label> <label><input type="radio" name="q23" value="Why"> b) Why</label> <label><input type="radio" name="q23" value="How"> c) How</label></div></div>
+            <div id="q24"><span class="q-num">24</span> ______ does she have breakfast? <div><label><input type="radio" name="q24" value="When"> a) When</label> <label><input type="radio" name="q24" value="What"> b) What</label> <label><input type="radio" name="q24" value="Who"> c) Who</label></div></div>
+            <div id="q25"><span class="q-num">25</span> ______ do they do in the evening? <div><label><input type="radio" name="q25" value="Why"> a) Why</label> <label><input type="radio" name="q25" value="What"> b) What</label> <label><input type="radio" name="q25" value="Where"> c) Where</label></div></div>
+            <div id="q26"><span class="q-num">26</span> ______ do you study English? <div><label><input type="radio" name="q26" value="Why"> a) Why</label> <label><input type="radio" name="q26" value="When"> b) When</label> <label><input type="radio" name="q26" value="Who"> c) Who</label></div></div>
+        </div>
+
+        <!-- PART 5 word order -->
+        <div class="part"><div class="part-title">🔄 Part 5. Make Wh-questions (put words in order)</div>
+            <div class="question-block"><span class="q-num">27</span> get up / when / you / do ? → <input type="text" id="ans27" placeholder="write question" style="width:260px"></div>
+            <div class="question-block"><span class="q-num">28</span> where / work / does / she ? → <input type="text" id="ans28" placeholder="write question" style="width:260px"></div>
+            <div class="question-block"><span class="q-num">29</span> do / what / eat / you / for breakfast ? → <input type="text" id="ans29" placeholder="write question" style="width:260px"></div>
+            <div class="question-block"><span class="q-num">30</span> go / how / he / to school / does ? → <input type="text" id="ans30" placeholder="write question" style="width:260px"></div>
+            <div class="question-block"><span class="q-num">31</span> do / why / study / English / they ? → <input type="text" id="ans31" placeholder="write question" style="width:260px"></div>
+        </div>
+
+        <!-- PART 6 daily routines verbs -->
+        <div class="part"><div class="part-title">⏰ Part 6. Daily routines (Present Simple)</div>
+            <div><span class="q-num">32</span> I ______ (get up) at 7. <input type="text" id="ans32" placeholder="verb" style="width:110px"></div>
+            <div><span class="q-num">33</span> She ______ (go) to work by bus. <input type="text" id="ans33" placeholder="verb" style="width:110px"></div>
+            <div><span class="q-num">34</span> We ______ (have) lunch at 1. <input type="text" id="ans34" placeholder="verb" style="width:110px"></div>
+            <div><span class="q-num">35</span> He ______ (watch) TV in the evening. <input type="text" id="ans35" placeholder="verb" style="width:110px"></div>
+            <div><span class="q-num">36</span> They ______ (not go) to bed late. <input type="text" id="ans36" placeholder="verb phrase" style="width:130px"></div>
+            <div><span class="q-num">37</span> ______ you ______ (have) breakfast every day? <input type="text" id="ans37a" placeholder="aux" style="width:70px"> <input type="text" id="ans37b" placeholder="verb" style="width:80px"></div>
+            <div><span class="q-num">38</span> What time ______ she ______ (finish) work? <input type="text" id="ans38a" placeholder="aux" style="width:70px"> <input type="text" id="ans38b" placeholder="verb" style="width:90px"></div>
+        </div>
+
+        <!-- PART 7 prepositions in/on/at -->
+        <div class="part"><div class="part-title">📅 Part 7. Prepositions of time (in / on / at)</div>
+            <div><span class="q-num">39</span> I get up ______ 7 o’clock. <input type="text" id="ans39" style="width:70px"></div>
+            <div><span class="q-num">40</span> We have English ______ Monday. <input type="text" id="ans40" style="width:70px"></div>
+            <div><span class="q-num">41</span> My birthday is ______ July. <input type="text" id="ans41" style="width:70px"></div>
+            <div><span class="q-num">42</span> I go to bed ______ night. <input type="text" id="ans42" style="width:70px"></div>
+            <div><span class="q-num">43</span> They meet ______ the morning. <input type="text" id="ans43" style="width:70px"></div>
+            <div><span class="q-num">44</span> She works ______ weekends. <input type="text" id="ans44" style="width:70px"></div>
+            <div><span class="q-num">45</span> We have lunch ______ noon. <input type="text" id="ans45" style="width:70px"></div>
+            <div><span class="q-num">46</span> He studies ______ the evening. <input type="text" id="ans46" style="width:70px"></div>
+        </div>
+
+        <!-- PART 8 mixed review -->
+        <div class="part"><div class="part-title">🔀 Part 8. Mixed grammar review</div>
+            <div><span class="q-num">47</span> I have coffee ______ toast for breakfast. <input type="text" id="ans47" style="width:100px"></div>
+            <div><span class="q-num">48</span> ______ do you go to bed? <input type="text" id="ans48" placeholder="wh-word" style="width:100px"></div>
+            <div><span class="q-num">49</span> I have dinner ______ 7 p.m. <input type="text" id="ans49" style="width:70px"></div>
+            <div><span class="q-num">50</span> I get home, ______ I have a shower. <input type="text" id="ans50" style="width:100px"></div>
+            <div><span class="q-num">51</span> She likes tea ______ she doesn’t like coffee. <input type="text" id="ans51" style="width:100px"></div>
+            <div><span class="q-num">52</span> ______ breakfast, I go to work. <input type="text" id="ans52" style="width:100px"></div>
+        </div>
+
+        <!-- PART 9 Translation -->
+        <div class="part"><div class="part-title">🌍 Part 9. Translate from Russian into English</div>
+            <div class="translation-item">53. Во сколько ты встаёшь? → <input type="text" id="ans53" style="width:280px" placeholder="English translation"></div>
+            <div class="translation-item">54. Где ты работаешь? → <input type="text" id="ans54" style="width:280px" placeholder="English translation"></div>
+            <div class="translation-item">55. Я завтракаю в 8 часов. → <input type="text" id="ans55" style="width:280px" placeholder="English translation"></div>
+            <div class="translation-item">56. После завтрака я иду на работу. → <input type="text" id="ans56" style="width:300px" placeholder="English translation"></div>
+            <div class="translation-item">57. Я пью кофе и ем тост на завтрак. → <input type="text" id="ans57" style="width:320px" placeholder="English translation"></div>
+            <div class="translation-item">58. Почему ты изучаешь английский? → <input type="text" id="ans58" style="width:300px" placeholder="English translation"></div>
+            <div class="translation-item">59. Мы встречаемся в понедельник утром. → <input type="text" id="ans59" style="width:300px" placeholder="English translation"></div>
+            <div class="translation-item">60. Я хотел(а) бы капучино навынос. → <input type="text" id="ans60" style="width:320px" placeholder="English translation"></div>
+            <div class="translation-item">61. Вместе или раздельно? → <input type="text" id="ans61" style="width:250px" placeholder="English translation"></div>
+            <div class="translation-item">62. Перед сном я принимаю душ. → <input type="text" id="ans62" style="width:280px" placeholder="English translation"></div>
+        </div>
+
+        <!-- Bonus speaking optional -->
+        <div class="bonus-area">
+            <div class="part-title" style="border-left-color:#ffb347;">🎤 Bonus Speaking (optional) — Answer in full sentences</div>
+            <p><strong>1.</strong> What time do you get up? <input type="text" id="bonus1" placeholder="e.g., I get up at 7 am" style="width:70%; margin-top:5px"></p>
+            <p><strong>2.</strong> What do you have for breakfast? <input type="text" id="bonus2" placeholder="e.g., I have coffee and toast" style="width:70%"></p>
+            <p><strong>3.</strong> Where do you have lunch? <input type="text" id="bonus3" placeholder="e.g., at home" style="width:70%"></p>
+            <p><strong>4.</strong> What do you do after work? <input type="text" id="bonus4" placeholder="e.g., I relax" style="width:70%"></p>
+            <p><strong>5.</strong> Do you prefer coffee or tea, and why? <input type="text" id="bonus5" placeholder="e.g., coffee because..." style="width:70%"></p>
+        </div>
+        
+        <button id="checkAnswersBtn">✨ Check my answers ✨</button>
+        <div id="resultMessage" class="result-area"></div>
+    </div>
+    <footer>Progress Test (Elementary) — all tasks are original. Write your answers directly on the page.</footer>
+</div>
+
+<script>
+    document.getElementById('checkAnswersBtn').addEventListener('click', function() {
+        let score = 0;
+        let total = 62;
+
+        // PART 1 radio (1-8)
+        const p1Answers = {q1:'regular', q2:'takeaway', q3:'anything', q4:'separate', q5:'please', q6:'A cappuccino, please.', q7:'To have here.', q8:'No, thanks.'};
+        for(let i=1; i<=8; i++) {
+            let selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if(selected && selected.value === p1Answers[`q${i}`]) score++;
+        }
+
+        // PART 2 connectors (9-15)
+        const conn = {9:'and',10:'but',11:'because',12:'or',13:'and',14:'or',15:'because'};
+        for(let i=9; i<=15; i++) {
+            let val = document.getElementById(`ans${i}`).value.trim().toLowerCase();
+            if(val === conn[i]) score++;
+        }
+
+        // PART 3 sequencers (16-20)
+        const seq = {16:'then',17:'after',18:'before',19:'then',20:'after'};
+        for(let i=16; i<=20; i++) {
+            let val = document.getElementById(`ans${i}`).value.trim().toLowerCase();
+            if(val === seq[i]) score++;
+        }
+
+        // PART 4 wh-questions (21-26)
+        const wh = {21:'When',22:'Where',23:'How',24:'When',25:'What',26:'Why'};
+        for(let i=21; i<=26; i++) {
+            let sel = document.querySelector(`input[name="q${i}"]:checked`);
+            if(sel && sel.value === wh[i]) score++;
+        }
+
+        // PART 5 word order (27-31)
+        if(document.getElementById('ans27').value.trim().toLowerCase().replace(/\s+/g, ' ').includes('when do you get up')) score++;
+        if(document.getElementById('ans28').value.trim().toLowerCase().includes('where does she work')) score++;
+        if(document.getElementById('ans29').value.trim().toLowerCase().includes('what do you eat for breakfast')) score++;
+        if(document.getElementById('ans30').value.trim().toLowerCase().includes('how does he go to school')) score++;
+        if(document.getElementById('ans31').value.trim().toLowerCase().includes('why do they study english')) score++;
+
+        // PART 6 verbs (32-38)
+        if(document.getElementById('ans32').value.trim().toLowerCase() === 'get up') score++;
+        if(document.getElementById('ans33').value.trim().toLowerCase() === 'goes') score++;
+        if(document.getElementById('ans34').value.trim().toLowerCase() === 'have') score++;
+        if(document.getElementById('ans35').value.trim().toLowerCase() === 'watches') score++;
+        if(document.getElementById('ans36').value.trim().toLowerCase() === "don't go") score++;
+        if(document.getElementById('ans37a').value.trim().toLowerCase() === 'do' && document.getElementById('ans37b').value.trim().toLowerCase() === 'have') score++;
+        if(document.getElementById('ans38a').value.trim().toLowerCase() === 'does' && document.getElementById('ans38b').value.trim().toLowerCase() === 'finish') score++;
+
+        // PART 7 prepositions (39-46)
+        const prep = {39:'at',40:'on',41:'in',42:'at',43:'in',44:'at',45:'at',46:'in'};
+        for(let i=39; i<=46; i++) {
+            if(document.getElementById(`ans${i}`).value.trim().toLowerCase() === prep[i]) score++;
+        }
+
+        // PART 8 mixed (47-52)
+        const mix = {47:'and',48:'when',49:'at',50:'then',51:'but',52:'after'};
+        for(let i=47; i<=52; i++) {
+            if(document.getElementById(`ans${i}`).value.trim().toLowerCase() === mix[i]) score++;
+        }
+
+        // PART 9 translation (53-62) — flexible checking
+        const trans = {
+            53: ["what time", "do you get up"],
+            54: ["where", "do you work"],
+            55: ["i have breakfast", "at 8"],
+            56: ["after breakfast", "i go to work"],
+            57: ["i drink coffee", "and eat toast", "for breakfast"],
+            58: ["why", "do you study english"],
+            59: ["we meet", "on monday morning"],
+            60: ["i would like", "cappuccino", "takeaway"],
+            61: ["together", "or separate"],
+            62: ["before", "bed", "i take a shower"]
+        };
+        for(let i=53; i<=62; i++) {
+            let val = document.getElementById(`ans${i}`).value.trim().toLowerCase();
+            let ok = false;
+            if(i===53 && (val.includes('what time') || val.includes('when')) && val.includes('get up')) ok = true;
+            else if(i===54 && val.includes('where') && val.includes('work')) ok = true;
+            else if(i===55 && val.includes('breakfast') && (val.includes('8') || val.includes('eight'))) ok = true;
+            else if(i===56 && val.includes('after breakfast') && val.includes('go to work')) ok = true;
+            else if(i===57 && val.includes('coffee') && val.includes('toast') && val.includes('breakfast')) ok = true;
+            else if(i===58 && val.includes('why') && val.includes('study english')) ok = true;
+            else if(i===59 && val.includes('meet') && val.includes('monday morning')) ok = true;
+            else if(i===60 && val.includes('cappuccino') && (val.includes('takeaway') || val.includes('to go'))) ok = true;
+            else if(i===61 && (val.includes('together') && val.includes('separate'))) ok = true;
+            else if(i===62 && val.includes('before bed') && val.includes('shower')) ok = true;
+            if(ok) score++;
+        }
+
+        document.getElementById('resultMessage').style.display = 'block';
+        document.getElementById('resultMessage').innerHTML = `🎉 Your score: ${score} / ${total} (tasks 1–62). Bonus speaking is for practice. Great effort! 🎉`;
+    });
+</script>
+</body>
+</html>
